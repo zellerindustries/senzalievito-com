@@ -4,34 +4,21 @@ Static Italian marketing site (`lang="it"`) for a digital strategy consultant, b
 
 ## Commands
 
-Requires Node `26.x` (`.nvmrc` / `package.json` engines; `.npmrc` sets `engine-strict=true`, so other
-versions fail `npm install` outright).
-
-```bash
-npm run build    # mz b --overwrite — builds ./src into ./dist
-npm run start     # build, then serve ./dist locally via `serve`
-npm run format    # prettier --write ./src
-npm run lint      # htmlhint + stylelint + cspell (it/en); also lint:a11y and lint:links, which build first
-```
-
-There is no test suite. Lint config (`.htmlhintrc`, `.stylelintrc.json`, `cspell.json`) is shared with `zellerindustries-com`; add legitimate names to `cspell.json` `words` rather than editing copy.
+Differences from the shared scripts: `npm run format` is `prettier --write ./src`, and `cspell` checks it and en.
 
 ## Deploy & hooks
 
-- **Deploy**: `.github/workflows/deploy.yml` runs on push to `main` (or manual dispatch): `npm ci --omit=dev` →
+- **Deploy**: `.github/workflows/deploy.yml` also runs on manual dispatch: `npm ci --omit=dev` →
   `npm run build` → rsync `dist/` to the server over SSH (`--delete`, so `dist/` is the full source of truth
-  for the live site). `main` is release-only (git-flow) — merging into it deploys.
-- **Husky** (`.husky/pre-commit`) runs `format:check`, `lint:html`, `lint:css` and `lint:spelling`; the `prepare` script installs it.
+  for the live site).
+- **Husky**: the `prepare` script installs the pre-commit hook.
 
 ## Architecture
 
-- **Build tool**: `@minimaz/sitekit`, configured via `minimaz.config.json`. Input is `./src`, output is `./dist`.
-  The `mapping` config flattens `src/pages`, `src/scripts`, `src/styles`, and `src/public` into the root of
+- **Build mapping**: `minimaz.config.json` flattens `src/pages`, `src/scripts`, `src/styles`, and `src/public` into the root of
   `dist` (e.g. `src/pages/contatti.html` → `dist/contatti.html`; `src/pages/legal/*.html` → `dist/legal/*.html`,
   preserving subfolders). CSS bundles/minifies to `dist/style.css`, JS to `dist/script.js`.
-- **Pages** (`src/pages/*.html`): each is a full standalone HTML document — no templating/include/partial
-  system. Shared markup (head meta/OG tags, header, footer) is duplicated per page rather than componentized;
-  when changing shared chrome (nav, footer, meta tag patterns), grep across all pages in `src/pages/` and
+- **Pages** (`src/pages/*.html`): when changing shared chrome (nav, footer, meta tag patterns), grep across all pages in `src/pages/` and
   `src/pages/legal/` and update each one. Subfolders under `src/pages/` (e.g. `legal/`, `vcard/`) preserve
   their path in `dist/` and may carry their own scoped CSS (e.g. `legal/legal.css`, `vcard/vcard.css`)
   alongside the page. A top-level page can do the same without a subfolder — e.g. `valentina.html` +
@@ -46,12 +33,10 @@ There is no test suite. Lint config (`.htmlhintrc`, `.stylelintrc.json`, `cspell
 - **Styles**: `src/styles/*.css`, one concern per file (layout, buttons, forms, header, footer, bento-\*,
   animations, accessibility, responsive, etc.), bundled together by the build — no CSS build step/preprocessor,
   plain CSS. `src/pages/legal/legal.css` is scoped to the legal pages only.
-- **Contact form** (`src/scripts/form.ts`): client-side validation + spam mitigation (honeypot field, minimum
-  fill-time check, 24h resubmission lock via `localStorage`), then POSTs JSON to a hardcoded AWS Lambda
-  function URL. No backend code lives in this repo.
+- **Contact form** (`src/scripts/form.ts`): client-side validation, 24h resubmission lock.
 - **Assets**: `src/public/` (images, fonts, favicon, `robots.txt`, `sitemap.xml`, `llms.txt`) is copied to
   `dist/` root. `bootstrap-icons` font files are remapped from `node_modules` to `/fonts` via
-  `minimaz.config.json`'s `output.replace` rules — don't hardcode a different bootstrap-icons asset path.
+  `minimaz.config.json`'s `output.replace` rules.
   `sitemap.xml` entries carry a `<lastmod>` sourced from real git commit history per page — don't hand-wave a
   date when adding a page, pull it from `git log -1 --format=%cs -- <file>`.
 
