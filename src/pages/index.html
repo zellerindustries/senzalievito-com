@@ -14,12 +14,17 @@
       content="Strategie digitali, branding, SEO, content marketing e comunicazione online per professionisti, freelance e aziende. Consulenza strategica dal 2013."
     />
 
-    <meta name="robots" content="index,follow" />
+    <meta name="robots" content="META_ROBOTS:_CONTENT" />
     <link rel="canonical" href="https://senzalievito.com/" />
 
     <link rel="preload" href="/style.css" as="style" />
 
-    <link rel="preload" href="/assets/logo.svg" as="image" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/logo.svg"
+      as="image"
+      type="image/svg+xml"
+    />
 
     <link rel="stylesheet" href="/style.css" />
 
@@ -59,12 +64,47 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": "https://senzalievito.com/#webpage",
-        "url": "https://senzalievito.com/",
-        "name": "Senza Lievito – Valentina Battafarano | Digital Strategy & Comunicazione",
-        "description": "Strategie digitali, branding, SEO e comunicazione online per professionisti e aziende.",
-        "inLanguage": "it-IT"
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://senzalievito.com/#webpage",
+            "url": "https://senzalievito.com/",
+            "name": "Senza Lievito – Valentina Battafarano | Digital Strategy & Comunicazione",
+            "description": "Strategie digitali, branding, SEO e comunicazione online per professionisti e aziende.",
+            "inLanguage": "it-IT",
+            "about": { "@id": "https://senzalievito.com/#organization" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://senzalievito.com/#organization",
+            "name": "Senza Lievito",
+            "url": "https://senzalievito.com/",
+            "logo": "https://senzalievito.com/assets/logo.webp",
+            "image": "https://senzalievito.com/assets/logo.webp",
+            "description": "Consulenza di digital strategy, SEO, social media e comunicazione online per professionisti e aziende.",
+            "founder": { "@id": "https://senzalievito.com/valentina#person" },
+            "email": "info@senzalievito.com",
+            "telephone": "+393520345309",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Malo",
+              "addressRegion": "VI",
+              "addressCountry": "IT"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/company/digital-senza-lievito/",
+              "https://instagram.com/senza.lievito"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "email": "info@senzalievito.com",
+              "telephone": "+393520345309",
+              "areaServed": "IT",
+              "availableLanguage": ["Italian", "English"]
+            }
+          }
+        ]
       }
     </script>
   </head>
@@ -76,11 +116,17 @@
 
     <header class="liquid-glass" id="site-header">
       <div class="sr-only">
-        <h1>Valentina Battafarano – Digital Strategist & Comunicazione</h1>
+        <p>Valentina Battafarano – Digital Strategist & Comunicazione</p>
       </div>
 
       <a href="/" aria-label="Homepage Senza Lievito">
-        <img src="/assets/logo.svg" alt="Senza Lievito Logo" id="site-logo" />
+        <img
+          src="/assets/logo.svg"
+          alt="Senza Lievito Logo"
+          id="site-logo"
+          width="1068"
+          height="534"
+        />
       </a>
 
       <button
@@ -95,12 +141,7 @@
       </button>
 
       <nav id="header-nav" aria-label="Navigazione principale">
-        <a
-          href="/"
-          class="btn btn-soft btn-glass"
-          aria-current="page"
-          aria-disabled="true"
-        >
+        <a href="/" class="btn btn-soft btn-glass" aria-current="page">
           Home
         </a>
         <a href="/chi-sono" class="btn btn-soft btn-glass btn-shine">
@@ -711,7 +752,7 @@
           <nav aria-label="Footer menu principale">
             <ul class="stack">
               <li>
-                <a href="/" aria-current="page" aria-disabled="true"> Home </a>
+                <a href="/" aria-current="page"> Home </a>
               </li>
               <li><a href="/servizi"> Servizi </a></li>
               <li><a href="/contatti"> Contatti </a></li>
@@ -745,12 +786,7 @@
      ACCESSIBLE MOBILE BOTTOM BAR
     ===================================================== -->
     <nav class="bottom-bar" aria-label="Navigazione mobile principale">
-      <a
-        href="/"
-        class="bottom-bar-item active"
-        aria-current="page"
-        aria-disabled="true"
-      >
+      <a href="/" class="bottom-bar-item active" aria-current="page">
         <i class="bi bi-house-door-fill icon" aria-hidden="true"></i>
         <span>Home</span>
       </a>
@@ -764,6 +800,6 @@
       </a>
     </nav>
 
-    <script src="/script.js"></script>
+    <script type="module" src="/script.js"></script>
   </body>
 </html>

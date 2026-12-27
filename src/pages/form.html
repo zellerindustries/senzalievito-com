@@ -4,13 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Contatti | Senza Lievito – Valentina Battafarano</title>
+    <title>
+      Richiedi una Consulenza | Senza Lievito – Valentina Battafarano
+    </title>
 
     <meta
       name="description"
-      content="Contatta Valentina Battafarano per una consulenza strategica. Richiedi informazioni su Digital Strategy, Social Media, SEO e percorsi di formazione."
+      content="Compila il form per richiedere una consulenza di digital strategy, social media, SEO o formazione con Valentina Battafarano."
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="META_ROBOTS:_CONTENT" />
 
     <link rel="canonical" href="https://senzalievito.com/form" />
     <link rel="preload" href="/style.css" as="style" />
@@ -24,15 +26,23 @@
     <meta property="og:site_name" content="Senza Lievito" />
     <meta
       property="og:title"
-      content="Contatti | Senza Lievito – Valentina Battafarano"
+      content="Richiedi una Consulenza | Senza Lievito"
     />
     <meta
       property="og:description"
-      content="Contatta Valentina Battafarano per una consulenza strategica. Richiedi informazioni su Digital Strategy, Social Media, SEO e percorsi di formazione."
+      content="Compila il form per richiedere una consulenza di digital strategy, social media, SEO o formazione con Valentina Battafarano."
     />
     <meta property="og:url" content="https://senzalievito.com/form" />
-
-    <script src="/script.js" defer></script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Richiedi una Consulenza | Senza Lievito"
+    />
+    <meta
+      name="twitter:description"
+      content="Compila il form per richiedere una consulenza di digital strategy, social media, SEO o formazione con Valentina Battafarano."
+    />
   </head>
 
   <body>
@@ -42,7 +52,16 @@
         padding: var(--spacing-xl) var(--spacing-inline);
       "
     >
-      <h1 style="color: var(--color-primary); font-size: var(--text-2xl)">
+      <a href="/" aria-label="Homepage Senza Lievito">
+        <img
+          src="/assets/logo.svg"
+          alt="Senza Lievito Logo"
+          width="1068"
+          height="534"
+          style="height: 3.5rem; width: auto; margin-bottom: var(--spacing-md)"
+        />
+      </a>
+      <h1 style="color: var(--color-primary); font-size: var(--font-size-xxl)">
         Parliamo del tuo progetto
       </h1>
       <p style="opacity: 0.8; max-width: 600px; margin: 0 auto">
@@ -130,7 +149,7 @@
             <legend class="pill pill-primary">Consenso</legend>
 
             <div class="form-field">
-              <label class="choice-group">
+              <label class="choice-group" for="privacy">
                 <input
                   type="checkbox"
                   id="privacy"
@@ -198,6 +217,28 @@
       </section>
     </main>
 
-    <footer></footer>
+    <footer
+      style="
+        text-align: center;
+        padding: var(--spacing-xl) var(--spacing-inline);
+      "
+    >
+      <nav aria-label="Footer menu principale">
+        <ul
+          class="d-flex gap-md"
+          style="
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          "
+        >
+          <li><a href="/">Home</a></li>
+          <li><a href="/servizi">Servizi</a></li>
+          <li><a href="/contatti">Contatti</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <script type="module" src="/script.js"></script>
   </body>
 </html>

@@ -25,7 +25,7 @@
    FOOTER NAV
 ========================= */
 
-#footer-nav {
+#site-footer nav[aria-label^="Footer menu"] {
   display: flex;
   gap: var(--spacing-md);
   flex-wrap: wrap;
@@ -33,9 +33,9 @@
 }
 
 /* base link style (single source of truth) */
-#footer-nav a {
-  font-size: var(--text-sm);
-  color: var(--text-muted);
+#site-footer nav[aria-label^="Footer menu"] a {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
   text-decoration: none;
   font-weight: var(--font-weight-medium);
 
@@ -43,7 +43,7 @@
   will-change: color;
 }
 
-#footer-nav a:hover {
+#site-footer nav[aria-label^="Footer menu"] a:hover {
   color: var(--color-primary);
 }
 
@@ -52,35 +52,9 @@
 ========================= */
 
 #footer-legal {
-  color: var(--text-muted);
+  color: var(--color-text-muted);
   opacity: 0.8;
-  font-size: var(--text-xs);
-}
-
-/* =========================
-   SOCIAL ICONS
-========================= */
-
-#footer-social {
-  display: flex;
-  gap: var(--spacing-sm);
-}
-
-#footer-social a {
-  color: var(--color-primary);
-  font-size: 1.2rem;
-  opacity: 0.7;
-
-  transition:
-    opacity var(--duration-fast),
-    transform var(--duration-fast);
-
-  will-change: transform, opacity;
-}
-
-#footer-social a:hover {
-  opacity: 1;
-  transform: translate3d(0, -2px, 0);
+  font-size: var(--font-size-xs);
 }
 
 /* =========================
@@ -92,7 +66,7 @@
   margin-bottom: var(--spacing-sm);
 
   border-bottom: 1px solid var(--border-glass);
-  color: var(--text-primary);
-  font-size: var(--text-sm);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
 }

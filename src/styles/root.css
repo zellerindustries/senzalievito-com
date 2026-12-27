@@ -1,67 +1,116 @@
 :root {
+  /* Colors */
+  --color-bg: hsl(45deg 45% 97%);
+  --color-bg-alt: hsl(325deg 35% 96%);
+  --color-surface: rgba(255, 255, 255, 0.45);
+  --color-text: var(--color-velvet);
+  --color-text-muted: hsl(320deg 16% 42%);
+  --color-text-inverse: #ffffff;
+  --color-primary: var(--color-pink);
+  --color-primary-hover: var(--color-magenta);
+  --color-accent: var(--color-green);
+  --color-accent-hover: hsl(148deg 70% 54%);
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-success: hsl(148deg 60% 48%);
+  --color-error: hsl(0deg 80% 60%);
+  --color-focus: var(--color-primary);
+
+  /* Fonts */
+  --font-primary: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-secondary: var(--font-primary);
+  --font-size-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
+  --font-size-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.95rem);
+  --font-size-base: clamp(1rem, 0.96rem + 0.22vw, 1.08rem);
+  --font-size-lg: clamp(1.15rem, 1.08rem + 0.4vw, 1.3rem);
+  --font-size-xl: clamp(1.45rem, 1.3rem + 0.7vw, 1.75rem);
+  --font-size-xxl: clamp(1.9rem, 1.7rem + 1vw, 2.3rem);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+  --line-height-base: 1.6;
+  --line-height-heading: 1.2;
+
+  /* Spacing */
+  --spacing-xs: clamp(0.4rem, 0.3rem + 0.3vw, 0.6rem);
+  --spacing-sm: clamp(0.6rem, 0.5rem + 0.4vw, 0.9rem);
+  --spacing-md: clamp(1rem, 0.8rem + 0.8vw, 1.4rem);
+  --spacing-lg: clamp(1.4rem, 1rem + 1vw, 2rem);
+  --spacing-xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --spacing-xxl: clamp(3rem, 2rem + 3vw, 4.5rem);
+  --spacing-section: clamp(3rem, 2rem + 5vw, 6rem);
+
+  /* Shape and effects */
+  --radius-sm: 8px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: var(--glass-shadow);
+  --shadow-lg: var(--glass-shadow-strong);
+  --transition-fast: var(--duration-fast) var(--ease-standard);
+  --transition-base: var(--duration-base) var(--ease-standard);
+
+  /* Layout */
+  --max-width: 1400px;
+  --header-height: 4rem;
+
+  /* SITE-SPECIFIC TOKENS */
   /* =========================================================
       CORE BRAND PALETTE
    ========================================================= */
 
-  --color-pink: hsl(325 86% 73%);
-  --color-pink-light: hsl(325 90% 86%);
-  --color-pink-soft: hsl(326 85% 92%);
-  --color-magenta: hsl(332 88% 68%);
-  --color-rose: hsl(342 84% 78%);
+  --color-pink: hsl(325deg 86% 73%);
+  --color-pink-light: hsl(325deg 90% 86%);
+  --color-pink-soft: hsl(326deg 85% 92%);
+  --color-magenta: hsl(332deg 88% 68%);
+  --color-rose: hsl(342deg 84% 78%);
 
-  --color-yellow: hsl(46 92% 68%);
-  --color-yellow-soft: hsl(46 90% 86%);
-  --color-gold: hsl(40 88% 64%);
-  --color-cream: hsl(50 80% 95%);
+  --color-yellow: hsl(46deg 92% 68%);
+  --color-yellow-soft: hsl(46deg 90% 86%);
+  --color-gold: hsl(40deg 88% 64%);
+  --color-cream: hsl(50deg 80% 95%);
 
-  --color-green: hsl(148 78% 66%);
-  --color-green-soft: hsl(148 72% 86%);
-  --color-mint: hsl(158 74% 78%);
-  --color-lime: hsl(98 78% 68%);
+  --color-green: hsl(148deg 78% 66%);
+  --color-green-soft: hsl(148deg 72% 86%);
+  --color-mint: hsl(158deg 74% 78%);
+  --color-lime: hsl(98deg 78% 68%);
 
-  --color-velvet: hsl(330 60% 28%);
+  --color-velvet: hsl(330deg 60% 28%);
 
   /* =========================================================
       SEMANTIC COLOR SYSTEM
    ========================================================= */
 
-  --color-primary: var(--color-pink);
   --color-secondary: var(--color-yellow-soft);
-  --color-accent: var(--color-green);
   --color-highlight: var(--color-magenta);
 
   /* =========================================================
       BACKGROUND SYSTEM
    ========================================================= */
 
-  --color-bg: hsl(45 45% 97%);
-  --color-bg-soft: hsl(325 35% 96%);
-  --color-bg-mint: hsl(145 30% 95%);
+  --color-bg-mint: hsl(145deg 30% 95%);
 
-  --neutral-warm: hsl(35 20% 92%);
-  --neutral-cream: hsl(45 30% 95%);
+  --neutral-warm: hsl(35deg 20% 92%);
+  --neutral-cream: hsl(45deg 30% 95%);
   --neutral-soft: rgba(255, 255, 255, 0.65);
 
   /* =========================================================
       TEXT SYSTEM
    ========================================================= */
 
-  --text-primary: var(--color-velvet);
-  --text-secondary: hsl(320 22% 28%);
-  --text-muted: hsl(320 16% 42%);
-  --text-disabled: hsl(320 8% 66%);
+  --text-secondary: hsl(320deg 22% 28%);
+  --text-disabled: hsl(320deg 8% 66%);
 
-  --text-strong: hsl(320 40% 8%);
-  --text-heading: hsl(320 45% 5%);
-
-  --text-inverse: #ffffff;
+  --text-strong: hsl(320deg 40% 8%);
+  --text-heading: hsl(320deg 45% 5%);
 
   --text-on-primary: #ffffff;
-  --text-on-secondary: hsl(320 35% 12%);
-  --text-on-accent: hsl(148 50% 10%);
+  --text-on-secondary: hsl(320deg 35% 12%);
+  --text-on-accent: hsl(148deg 50% 10%);
 
   --text-on-success: #fff;
-  --text-on-warning: hsl(46 50% 10%);
+  --text-on-warning: hsl(46deg 50% 10%);
   --text-on-danger: #fff;
   --text-on-info: #fff;
 
@@ -73,7 +122,6 @@
       SURFACES
    ========================================================= */
 
-  --surface-base: rgba(255, 255, 255, 0.45);
   --surface-elevated: rgba(255, 255, 255, 0.65);
 
   --surface-glass: rgba(255, 255, 255, 0.22);
@@ -143,7 +191,6 @@
    ========================================================= */
 
   --border-subtle: rgba(0, 0, 0, 0.04);
-  --border-base: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.15);
 
   --border-glass: var(--glass-border);
@@ -153,10 +200,8 @@
       STATE COLORS
    ========================================================= */
 
-  --color-success: hsl(148 60% 48%);
-  --color-warning: hsl(46 90% 54%);
-  --color-danger: hsl(0 80% 60%);
-  --color-info: hsl(200 85% 56%);
+  --color-warning: hsl(46deg 90% 54%);
+  --color-info: hsl(200deg 85% 56%);
 
   /* =========================================================
       GRADIENTS (First block: Vibrant UI & Active Buttons)
@@ -176,9 +221,9 @@
 
   --gradient-tropical: linear-gradient(
     135deg,
-    hsl(325 90% 86%) 0%,
-    hsl(46 95% 86%) 50%,
-    hsl(158 80% 84%) 100%
+    hsl(325deg 90% 86%) 0%,
+    hsl(46deg 95% 86%) 50%,
+    hsl(158deg 80% 84%) 100%
   );
 
   --gradient-rose-water: linear-gradient(
@@ -195,28 +240,28 @@
 
   --gradient-candy: linear-gradient(
     45deg,
-    hsl(325 95% 88%) 0%,
-    hsl(342 90% 86%) 33%,
-    hsl(46 95% 86%) 66%,
-    hsl(325 95% 90%) 100%
+    hsl(325deg 95% 88%) 0%,
+    hsl(342deg 90% 86%) 33%,
+    hsl(46deg 95% 86%) 66%,
+    hsl(325deg 95% 90%) 100%
   );
 
   --gradient-velvet: linear-gradient(
     135deg,
-    hsl(325 50% 48%),
-    hsl(330 60% 28%)
+    hsl(325deg 50% 48%),
+    hsl(330deg 60% 28%)
   );
 
   --gradient-success-glass: linear-gradient(
     135deg,
     var(--color-success),
-    hsl(148 65% 68%)
+    hsl(148deg 65% 68%)
   );
 
   --gradient-danger-glass: linear-gradient(
     135deg,
-    var(--color-danger),
-    hsl(0 80% 75%)
+    var(--color-error),
+    hsl(0deg 80% 75%)
   );
 
   --gradient-liquid-glass: linear-gradient(
@@ -260,9 +305,9 @@
 
   --gradient-tropical-soft: linear-gradient(
     135deg,
-    hsl(325 90% 86%) 0%,
-    hsl(46 95% 86%) 50%,
-    hsl(158 80% 84%) 100%
+    hsl(325deg 90% 86%) 0%,
+    hsl(46deg 95% 86%) 50%,
+    hsl(158deg 80% 84%) 100%
   );
 
   --gradient-rose-water-soft: linear-gradient(
@@ -279,28 +324,28 @@
 
   --gradient-candy-soft: linear-gradient(
     45deg,
-    hsl(325 95% 88%) 0%,
-    hsl(342 90% 86%) 33%,
-    hsl(46 95% 86%) 66%,
-    hsl(325 95% 90%) 100%
+    hsl(325deg 95% 88%) 0%,
+    hsl(342deg 90% 86%) 33%,
+    hsl(46deg 95% 86%) 66%,
+    hsl(325deg 95% 90%) 100%
   );
 
   --gradient-velvet-soft: linear-gradient(
     135deg,
-    hsl(324 45% 76%),
-    hsl(330 40% 66%)
+    hsl(324deg 45% 76%),
+    hsl(330deg 40% 66%)
   );
 
   --gradient-success-glass-soft: linear-gradient(
     135deg,
-    hsl(148 55% 68%),
-    hsl(148 65% 84%)
+    hsl(148deg 55% 68%),
+    hsl(148deg 65% 84%)
   );
 
   --gradient-danger-glass-soft: linear-gradient(
     135deg,
-    hsl(0 70% 74%),
-    hsl(0 75% 88%)
+    hsl(0deg 70% 74%),
+    hsl(0deg 75% 88%)
   );
 
   --gradient-liquid-glass-soft: linear-gradient(
@@ -317,8 +362,8 @@
 
   --gradient-cyber-soft: linear-gradient(
     -45deg,
-    hsl(195 85% 85%),
-    hsl(210 85% 80%),
+    hsl(195deg 85% 85%),
+    hsl(210deg 85% 80%),
     var(--color-pink-soft)
   );
 
@@ -375,52 +420,25 @@
       TYPOGRAPHY
    ========================================================= */
 
-  --font-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.82rem);
-  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.95rem);
-  --text-md: clamp(1rem, 0.96rem + 0.22vw, 1.08rem);
-  --text-lg: clamp(1.15rem, 1.08rem + 0.4vw, 1.3rem);
-  --text-xl: clamp(1.45rem, 1.3rem + 0.7vw, 1.75rem);
-  --text-2xl: clamp(1.9rem, 1.7rem + 1vw, 2.3rem);
-
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-bold: 600;
   --font-weight-black: 700;
-
-  --line-height: 1.6;
 
   /* =========================================================
       SPACING
    ========================================================= */
 
-  --spacing-xs: clamp(0.4rem, 0.3rem + 0.3vw, 0.6rem);
-  --spacing-sm: clamp(0.6rem, 0.5rem + 0.4vw, 0.9rem);
-  --spacing-md: clamp(1rem, 0.8rem + 0.8vw, 1.4rem);
-  --spacing-lg: clamp(1.4rem, 1rem + 1vw, 2rem);
-  --spacing-xl: clamp(2rem, 1.5rem + 2vw, 3rem);
-  --spacing-xxl: clamp(3rem, 2rem + 3vw, 4.5rem);
-
-  --spacing-section: clamp(3rem, 2rem + 5vw, 6rem);
   --spacing-inline: clamp(1rem, 0.5rem + 2vw, 2rem);
 
   /* =========================================================
       LAYOUT
    ========================================================= */
 
-  --container-max: 1400px;
   --layout-gap: 2rem;
 
   /* =========================================================
       RADIUS
    ========================================================= */
 
-  --radius-sm: 8px;
-  --radius-md: 20px;
-  --radius-lg: 32px;
   --radius-xl: 42px;
-  --radius-pill: 999px;
 
   /* =========================================================
       ACCESSIBILITY
@@ -436,4 +454,6 @@
   --backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 
   color-scheme: light;
+
+  /* BREAKPOINTS: 480 / 768 / 1024 (reference only) */
 }

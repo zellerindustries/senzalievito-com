@@ -7,7 +7,7 @@
 
     <title>Informativa sulla Privacy</title>
 
-    <meta name="robots" content="index,follow" />
+    <meta name="robots" content="META_ROBOTS:_CONTENT" />
 
     <!-- Open Graph Meta Tags (For safe snippet previews on Slack, WhatsApp, or socials) -->
     <meta
@@ -25,6 +25,7 @@
 
     <!-- External Asset Integration Links -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="canonical" href="https://senzalievito.com/legal/privacy" />
 
     <!-- Document Layout Stylesheets -->
     <link rel="stylesheet" href="../style.css" />
@@ -33,11 +34,17 @@
   <body>
     <header class="liquid-glass" id="site-header">
       <div class="sr-only">
-        <h1>Valentina Battafarano – Digital Strategist & Comunicazione</h1>
+        <p>Valentina Battafarano – Digital Strategist & Comunicazione</p>
       </div>
 
       <a href="/" aria-label="Homepage Senza Lievito">
-        <img src="/assets/logo.svg" alt="Senza Lievito Logo" id="site-logo" />
+        <img
+          src="/assets/logo.svg"
+          alt="Senza Lievito Logo"
+          id="site-logo"
+          width="1068"
+          height="534"
+        />
       </a>
 
       <button
@@ -267,11 +274,7 @@
           <nav aria-label="Footer menu legale">
             <ul class="stack">
               <li>
-                <a
-                  href="/legal/privacy"
-                  aria-current="page"
-                  aria-disabled="true"
-                >
+                <a href="/legal/privacy" aria-current="page">
                   Privacy Policy
                 </a>
               </li>
@@ -312,6 +315,6 @@
       </a>
     </nav>
 
-    <script src="/script.js"></script>
+    <script type="module" src="/script.js"></script>
   </body>
 </html>
