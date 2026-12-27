@@ -37,6 +37,7 @@ jobs:
           set -euo pipefail
           test -d dist
           test -f dist/index.html
+          grep -q 'content="index,follow"' dist/index.html
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
